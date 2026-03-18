@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://x1ifdgc1l2jo"]
+
+[ext_resource type="Script" uid="uid://qpynkan0d0qn" path="res://scripts/main.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/cassette_player.tscn" id="2_player"]
+
+[node name="Main" type="Control" unique_id=407514393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=756468370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(200)
+split_offset = 200
+
+[node name="PlayerPanel" type="PanelContainer" parent="HSplitContainer" unique_id=714532159]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="CenterContainer" type="CenterContainer" parent="HSplitContainer/PlayerPanel" unique_id=1371575187]
+layout_mode = 2
+
+[node name="CassettePlayer" parent="HSplitContainer/PlayerPanel/CenterContainer" unique_id=2144480822 instance=ExtResource("2_player")]
+position = Vector2(307, 256)
+
+[node name="SongPanel" type="PanelContainer" parent="HSplitContainer" unique_id=962013826]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HSplitContainer/SongPanel" unique_id=1588351344]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HSplitContainer/SongPanel/VBoxContainer" unique_id=1485636253]
+layout_mode = 2
+text = "TAPES"
+horizontal_alignment = 1
+
+[node name="SongList" type="ItemList" parent="HSplitContainer/SongPanel/VBoxContainer" unique_id=1378615774]
+layout_mode = 2
+size_flags_vertical = 3
